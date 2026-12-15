@@ -13,21 +13,14 @@ A simple lightweight utility script to use [Shecan](https://www.shecan.ir) DNS s
 
 Download the latest version as below:
 
-```shell script
+```sh
 git clone https://github.com/alirezaalavi87/shecanman.git
 cd shecanman
-chmod +x shecanman
+chmod +x ./shecanman
+
+# OPTIONAL: you can install shecanman to be accessible from everywhere
+sudo ./shecanman install
 ```
-
-## Installation
-
-**Installation is optional**, but lets ShecanMan to be accessible from everywhere:
-
-```shell script
-sudo sh shecanman install
-```
-
-If you don't want to access ShecanMan system-wide, you can continue using it locally.
 
 ## Usage
 
@@ -44,6 +37,16 @@ Commands:
 - `uninstall` - Uninstall ShecanMan, so that it's longer accessible system-wide.
 - `version` - Show ShecanMan version.
 - `help` - Show help.
+
+## Updating
+
+```sh
+# Go to the shecanman project that you clone before
+cd shecanman
+git pull
+# If you have installed it system-wide, update the installed packages
+sudo ./shecanman install
+```
 
 ## Disclaimer
 
