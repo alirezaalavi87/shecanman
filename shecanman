@@ -9,17 +9,17 @@
 # If you have found any issue or have some feature request:
 # Please raise them here: https://github.com/alirezaalavi87/shecanman/issues
 
-VRESION="1.0.0"
+VRESION="1.1.0"
 
-SHEACN_DNS_SERVERS="178.22.122.100 185.51.200.2"
+SHECAN_DNS_SERVERS=(178.22.122.101 185.51.200.1)
 
 SHECAN_DNS="# Shecan dns server
-nameserver 178.22.122.100
-nameserver 185.51.200.2"
+nameserver ${SHECAN_DNS_SERVERS[0]}
+nameserver ${SHECAN_DNS_SERVERS[1]}"
 
 SHECAN_DNS_NETWORKMANAGER="# Shecan dns server
 [global-dns-domain-*]
-servers=178.22.122.100,185.51.200.2"
+servers=${SHECAN_DNS_SERVERS[0]},${SHECAN_DNS_SERVERS[1]}"
 
 # check if stdout is a terminal
 if test -t 1; then
@@ -84,7 +84,7 @@ is_shecan_on() {
       nameserver*) ;;
       *) continue ;;
     esac
-    for shecan in $SHEACN_DNS_SERVERS; do
+    for shecan in $SHECAN_DNS_SERVERS; do
       case $line in
         *"$shecan"*)
           # found a valid shecan dns
@@ -167,7 +167,7 @@ switch_off() {
     esac
 
     is_shecan_dns=1
-    for shecan in $SHEACN_DNS_SERVERS; do
+    for shecan in $SHECAN_DNS_SERVERS; do
       case $line in
         *"$shecan"*)
           # found a shecan dns
@@ -249,4 +249,3 @@ main() {
 }
 
 main "$@"
-
